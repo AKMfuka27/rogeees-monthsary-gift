@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Message For You ♡</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Quicksand:wght@300;400;500;600&family=Dancing+Script:wght@400;600&family=Caveat:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* ========================================
+           THEME COLORS
+        ======================================== */
+        :root {
+            --primary-blue: #a8d8ea;
+            --soft-blue: #d4e9f7;
+            --cream: #f5f9fc;
+            --text-dark: #4a5568;
+            --accent-blue: #7eb8d4;
+            --shadow: rgba(168, 216, 234, 0.4);
+            --paper-beige: #faf8f3;
+        }
+
+        /* ========================================
+           BASE STYLES - PAPER TEXTURE
+        ======================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Caveat', cursive;
+            background: 
+                repeating-linear-gradient(
+                    0deg,
+                    transparent,
+                    transparent 31px,
+                    rgba(168, 216, 234, 0.15) 31px,
+                    rgba(168, 216, 234, 0.15) 32px
+                ),
+                linear-gradient(135deg, var(--cream) 0%, var(--soft-blue) 100%);
+            min-height: 100vh;
+            color: var(--text-dark);
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Paper grain texture overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 50%, transparent 0%, rgba(168, 216, 234, 0.03) 100%),
+                radial-gradient(circle at 80% 80%, transparent 0%, rgba(168, 216, 234, 0.03) 100%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* ========================================
+           MESSAGE CONTAINER
+        ======================================== */
+        .message-container {
+            max-width: 750px;
+            width: 100%;
+            animation: fadeIn 1s ease;
+            position: relative;
+            z-index: 10;
+        }
+
+        @keyframes fadeIn {
+            from { 
+                opacity: 0; 
+                transform: translateY(30px);
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0);
+            }
+        }
+
+        /* ========================================
+           PAPER CLIP DECORATION
+        ======================================== */
+        .paper-clip {
+            position: absolute;
+            top: -30px;
+            right: 30px;
+            width: 70px;
+            height: 80px;
+            background: linear-gradient(135deg, #c0c0c0, #e0e0e0);
+            border-radius: 40px 40px 20px 20px;
+            border: 3px solid #999;
+            transform: rotate(15deg);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 20;
+        }
+
+        .paper-clip::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            background: transparent;
+            border: 3px solid #999;
+            border-radius: 30px 30px 10px 10px;
+        }
+
+        /* ========================================
+           LETTER PAPER - HANDWRITTEN STYLE
+        ======================================== */
+        .letter-paper {
+            background: var(--paper-beige);
+            padding: 60px 50px;
+            border-radius: 8px;
+            box-shadow: 
+                0 1px 1px rgba(0,0,0,0.1),
+                0 10px 20px rgba(168, 216, 234, 0.2),
+                inset 0 0 100px rgba(168, 216, 234, 0.05);
+            position: relative;
+            border-left: 3px solid rgba(255, 123, 123, 0.3);
+            background-image: 
+                repeating-linear-gradient(
+                    0deg,
+                    transparent,
+                    transparent 31px,
+                    rgba(168, 216, 234, 0.08) 31px,
+                    rgba(168, 216, 234, 0.08) 32px
+                );
+        }
+
+        /* Hole punch decorations */
+        .hole-punch {
+            position: absolute;
+            left: -8px;
+            width: 16px;
+            height: 16px;
+            background: var(--cream);
+            border-radius: 50%;
+            border: 2px solid rgba(168, 216, 234, 0.3);
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .hole-punch:nth-child(1) { top: 50px; }
+        .hole-punch:nth-child(2) { top: 50%; transform: translateY(-50%); }
+        .hole-punch:nth-child(3) { bottom: 50px; }
+
+        /* ========================================
+           HANDWRITTEN HEADER
+        ======================================== */
+        .date-stamp {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-family: 'Caveat', cursive;
+            font-size: 16px;
+            color: var(--accent-blue);
+            opacity: 0.7;
+            transform: rotate(-2deg);
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: var(--text-dark);
+            text-align: center;
+            margin-bottom: 5px;
+            font-size: 40px;
+            font-weight: 600;
+            position: relative;
+            text-shadow: 1px 1px 0px rgba(168, 216, 234, 0.2);
+        }
+
+        .title-decoration {
+            text-align: center;
+            color: var(--accent-blue);
+            font-size: 22px;
+            margin-bottom: 35px;
+            font-family: 'Caveat', cursive;
+        }
+
+        /* Hand-drawn heart divider */
+        .heart-divider {
+            text-align: center;
+            margin: 25px 0;
+            font-size: 20px;
+            color: var(--accent-blue);
+            opacity: 0.5;
+            letter-spacing: 8px;
+        }
+
+        /* ========================================
+           HANDWRITTEN MESSAGE CONTENT
+        ======================================== */
+        .message-content {
+            line-height: 2.2;
+            font-size: 22px;
+            margin-bottom: 30px;
+            position: relative;
+            font-family: 'Caveat', cursive;
+            color: #2d3748;
+        }
+
+        .message-content p {
+            margin-bottom: 25px;
+            text-align: left;
+            text-indent: 40px;
+        }
+
+        /* Highlight/underline effect */
+        .message-content strong {
+            background: linear-gradient(180deg, transparent 60%, rgba(168, 216, 234, 0.3) 60%);
+            font-weight: 600;
+            padding: 0 3px;
+        }
+
+        /* ========================================
+           SIGNATURE
+        ======================================== */
+        .signature-section {
+            margin-top: 50px;
+            position: relative;
+        }
+
+        .signature {
+            text-align: right;
+            font-family: 'Dancing Script', cursive;
+            font-size: 32px;
+            color: var(--accent-blue);
+            position: relative;
+            margin-right: 20px;
+        }
+
+        .signature-line {
+            border-top: 2px dotted var(--accent-blue);
+            width: 200px;
+            margin-left: auto;
+            margin-bottom: 10px;
+            opacity: 0.5;
+        }
+
+        /* Doodle decorations */
+        .doodle-star {
+            position: absolute;
+            font-size: 24px;
+            color: var(--accent-blue);
+            opacity: 0.3;
+            transform: rotate(-15deg);
+        }
+
+        /* ========================================
+           NAVIGATION BUTTON
+        ======================================== */
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            gap: 15px;
+        }
+
+        .nav-btn {
+            display: inline-block;
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 12px 25px;
+            border: 2px solid var(--primary-blue);
+            border-radius: 25px;
+            background: white;
+            cursor: pointer;
+            font-family: 'Quicksand', sans-serif;
+            box-shadow: 0 4px 10px rgba(168, 216, 234, 0.2);
+        }
+
+        .nav-btn:hover {
+            background: var(--soft-blue);
+            color: var(--accent-blue);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(168, 216, 234, 0.3);
+        }
+
+        /* ========================================
+           RESPONSIVE DESIGN
+        ======================================== */
+        @media (max-width: 768px) {
+            .letter-paper {
+                padding: 40px 30px;
+            }
+
+            h1 {
+                font-size: 32px;
+            }
+
+            .message-content {
+                font-size: 20px;
+                line-height: 2;
+            }
+
+            .signature {
+                font-size: 28px;
+            }
+
+            .paper-clip {
+                width: 60px;
+                height: 70px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 20px 15px;
+            }
+
+            .letter-paper {
+                padding: 35px 25px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            .message-content {
+                font-size: 18px;
+            }
+
+            .message-content p {
+                text-indent: 25px;
+            }
+
+            .signature {
+                font-size: 24px;
+            }
+
+            .nav-buttons {
+                flex-direction: column;
+            }
+
+            .nav-btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ========================================
+         MESSAGE CONTAINER
+    ======================================== -->
+    <div class="message-container">
+        <div class="paper-clip"></div>
+        
+        <div class="letter-paper">
+            <!-- Hole punches -->
+            <div class="hole-punch"></div>
+            <div class="hole-punch"></div>
+            <div class="hole-punch"></div>
+            
+            <div class="date-stamp">November 16, 2025</div>
+            
+            <!-- Header -->
+            <h1>To My Dearest Yannie</h1>
+            <div class="title-decoration">~ A letter from my heart ~</div>
+            
+            <div class="heart-divider">♡ ♡ ♡</div>
+            
+            <!-- Message Content -->
+            <div class="message-content">
+                <p>
+                    Hello, my baby!! <strong>Happy Monthsarry to us!</strong> I just want you to know how grateful I am for you every single day. You're the sweetest, kindest, and most beautiful girl I've ever met, and loving you feels so natural and comforting.
+                </p>
+                
+                <p>
+                    Thank you for staying, for choosing me, and for giving me a love that feels like home. I'm really lucky to have you, and I'll keep choosing you today, tomorrow, always, and forever.
+                </p>
+                
+                <p>
+                    Every moment with you feels like a gift I never knew I deserved. You make my days lighter, my nights warmer, and my heart so much fuller. I'm proud of us — how we grow, how we understand each other, and how we always choose to stay even when things get difficult.
+                </p>
+                
+                <p>
+                    You're not just my girlfriend, <strong>you're my peace, my comfort, and my favorite person in this whole world.</strong>
+                </p>
+                
+                <p>
+                    Thank you for loving me in ways I never thought I could be loved. I promise to keep appreciating you, protecting your heart, and showing you every day how much you mean to me.
+                </p>
+                
+                <p>
+                    Our journey is just starting, and I'm excited for every month, every memory, and every tomorrow with you. <strong>I love you so much, my baby!</strong>
+                </p>
+            </div>
+            
+            <div class="heart-divider">♡ ♡ ♡</div>
+            
+            <!-- Signature -->
+            <div class="signature-section">
+                <div class="doodle-star" style="right: 50px; top: 0px;">✨</div>
+                <div class="doodle-star" style="left: 30px; bottom: 20px;">💙</div>
+                <div class="signature-line"></div>
+                <div class="signature">
+                    Love always,<br>
+                    Rogie ♡
+                </div>
+                <div style="text-align: right; margin-top: 10px; font-size: 16px; color: var(--accent-blue); opacity: 0.6;">
+                    @rogeeees
+                </div>
+            </div>
+        </div>
+        
+        <!-- Navigation Buttons -->
+        <div class="nav-buttons">
+            <a href="javascript:history.back()" class="nav-btn">← Back</a>
+            <a href="final.html" class="nav-btn">Continue →</a>
+        </div>
+    </div>
+</body>
+</html>
